@@ -1,2 +1,11 @@
-# AsciiArtGenerator
-AsciiArtGenerator 是一个轻量级的 C++ 工具库，能够将输入的图片（支持 JPG、PNG 格式）转换为自定义字符画。它支持通过命令行指定字符画宽度、自定义字符集，可在控制台直接输出字符画，也支持将结果保存到文本文件，方便快捷地实现图片到字符艺术的转换。
+- 请将 stb_image.h（来自 https://github.com/nothings/stb ）放在与本文件相同的目录下，或调整包含路径。
+- 编译示例（含数学库）：
+  - g++ ascii_art.cpp -o ascii_art -std=c++11 -O2 -lm
+- 运行示例：
+  - ./ascii_art ./test.png
+  - ./ascii_art ./test.png 80
+  - ./ascii_art ./test.png 80 "@#*."
+- 错误提示：
+  - 文件不存在或无法打开时，程序会输出：错误：图片文件不存在或无法打开
+  - stbi_load 失败（不支持格式或解码失败）时，程序会输出：错误：不支持的图片格式（仅支持jpg、png）
+  - 宽度为非正数或非法时，程序会输出：警告：宽度无效，使用默认值100
